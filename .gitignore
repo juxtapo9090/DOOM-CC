@@ -1,0 +1,4 @@
+out/
+server/token
+*.log
+*.zip
