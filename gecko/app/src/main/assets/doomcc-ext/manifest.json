@@ -1,0 +1,40 @@
+{
+  "manifest_version": 2,
+  "name": "DOOM-CC filter",
+  "version": "1.2",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "doomcc@doom.cc"
+    }
+  },
+  "permissions": [
+    "cookies",
+    "nativeMessaging",
+    "geckoViewAddons",
+    "*://*.x.com/*",
+    "*://*.instagram.com/*",
+    "*://*.facebook.com/*",
+    "*://*.threads.com/*",
+    "*://*.threads.net/*"
+  ],
+  "background": {
+    "scripts": [
+      "bg.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.x.com/*",
+        "*://*.instagram.com/*",
+        "*://*.facebook.com/*",
+        "*://*.threads.com/*",
+        "*://*.threads.net/*"
+      ],
+      "js": [
+        "doomcc.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
